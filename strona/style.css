@@ -1,0 +1,1775 @@
+/* ==========================================================================
+   CINEMATIC FILM PORTFOLIO CONFIGURATION - STYLESHEET
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Syne:wght@700;800&display=swap');
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --bg-color: #0a0a0c;       
+    --accent-color: #fff200;   
+    --text-main: #f5f5f7;       
+    --text-muted: #86868b;      
+    --card-bg: #121216;         
+    --font-heading: 'Syne', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1); 
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: var(--font-body);
+}
+
+body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- 1. NAWIGACJA (Menu) --- */
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    padding: 30px 5% 160px 5%; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    background: linear-gradient(to bottom, rgba(10, 10, 12, 1) 0%, rgba(10, 10, 12, 0.8) 30%, rgba(10, 10, 12, 0.3) 60%, rgba(10, 10, 12, 0) 100%);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    -webkit-mask-image: linear-gradient(to bottom, black 0%, black 20%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 0%, black 20%, transparent 100%);
+    transition: var(--transition-smooth);
+}
+
+.site-header.scrolled {
+    padding: 15px 5% 40px 5%; 
+    gap: 0px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem; 
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--text-main);
+    text-align: center;
+}
+
+.nav-menu {
+    text-align: center;
+    opacity: 1;
+    visibility: visible;
+    max-height: 50px; 
+    transform: translateY(0);
+    transition: var(--transition-smooth);
+}
+
+.site-header.scrolled .nav-menu {
+    opacity: 0;
+    visibility: hidden;
+    max-height: 0;
+    transform: translateY(-10px);
+}
+
+.nav-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin: 0 20px; 
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--accent-color); 
+}
+
+.logo-icon {
+    color: var(--accent-color);
+    margin-left: 5px;
+    display: inline-block;
+    transition: var(--transition-smooth);
+}
+
+.logo:hover .logo-icon {
+    transform: rotate(15deg) scale(1.2);
+    text-shadow: 0 0 10px rgba(255, 242, 0, 0.8), 0 0 20px rgba(255, 242, 0, 0.5);
+}
+
+/* --- 2. HERO SECTION --- */
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+}
+
+.video-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+.hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.45; 
+}
+
+.video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, var(--bg-color) 5%, transparent 60%), linear-gradient(to bottom, rgba(10,10,12,0.5), transparent);
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    transform: translateY(-50%);
+    max-width: 800px;
+    z-index: 10;
+}
+
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+}
+
+.hero-title .highlight {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-main); 
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-muted);
+    font-weight: 300;
+    margin-bottom: 40px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+.btn-scroll {
+    display: inline-block;
+    padding: 15px 35px;
+    border: 1px solid var(--text-main);
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: var(--transition-smooth);
+    background: transparent;
+}
+
+.btn-scroll:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+}
+
+/* --- ANIMACJE HERO REVEAL --- */
+.animated-line {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 5px; 
+}
+
+.animated-line span {
+    display: inline-block;
+    transform: translateY(110%); 
+    animation: revealText 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animated-line:nth-child(1) span { animation-delay: 0.2s; }
+.animated-line:nth-child(3) span { animation-delay: 0.4s; }
+
+.hero-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSub 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 0.8s; 
+}
+
+.btn-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInSub 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation-delay: 1s; 
+}
+
+@keyframes revealText {
+    0% { transform: translateY(110%); }
+    100% { transform: translateY(0); }
+}
+
+@keyframes fadeInSub {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+/* --- 3. SIATKA PORTFOLIO --- */
+.portfolio-section {
+    padding: 180px 5% 140px 5%;
+    background-color: #f5f5f7; 
+    color: #0a0a0c;            
+    clip-path: polygon(0 6vw, 100% 0, 100% 100%, 0 100%);
+    margin-top: -6vw; 
+    position: relative;
+    z-index: 2;
+}
+
+.portfolio-section .section-title {
+    color: #0a0a0c;
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    margin-bottom: 60px;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; 
+    padding: 20px 0;
+}
+
+@media (max-width: 900px) { .projects-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .projects-grid { grid-template-columns: 1fr; } }
+
+.project-card {
+    background-color: #0a0a0c; 
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); 
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1 / 1; 
+    transform: rotate(-2deg); 
+    opacity: 1; 
+    transition: var(--transition-smooth);
+}
+
+.project-thumbnail {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.project-thumbnail img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: rotate(2deg) scale(1.1); 
+    transition: var(--transition-smooth);
+}
+
+.project-hover-info {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to top, rgba(10,10,12,0.95) 15%, rgba(10,10,12,0.2) 100%);
+    opacity: 0;
+    padding: 30px;
+    transition: var(--transition-smooth);
+    z-index: 2;
+}
+
+.project-hover-info h3 {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #f5f5f7;
+    position: absolute;
+    bottom: 65px;
+    left: 25px;
+    right: 25px;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+.project-hover-info p {
+    font-size: 0.85rem;
+    color: var(--accent-color); 
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: absolute;
+    bottom: 35px;
+    left: 25px;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+.project-card:hover {
+    transform: rotate(0deg) translateY(-10px);
+    border-color: var(--accent-color);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 25px rgba(255, 242, 0, 0.5);
+    z-index: 10; 
+}
+
+.project-card:hover .project-thumbnail img {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.project-card:hover .project-hover-info {
+    opacity: 1;
+}
+
+.project-card:hover .project-hover-info h3,
+.project-card:hover .project-hover-info p {
+    transform: translateY(0);
+}
+
+/* --- 4. SEKCJA O NAS & MOZAIKA --- */
+.about-section {
+    padding: 220px 8% 220px 8%;
+    background: var(--accent-color); 
+    color: #0a0a0c;                  
+    clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%);
+    margin-top: -6vw;
+    position: relative;
+    z-index: 3;
+    overflow: hidden; 
+}
+
+.about-section::before {
+    content: "";
+    position: absolute;
+    top: -20%;
+    left: -20%;
+    width: 140%;
+    height: 140%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Ctext x='10' y='60' font-family='Syne, sans-serif' font-size='35' font-weight='800' fill='rgba(10,10,12,0.06)'%3E;%29%3C/text%3E%3Ctext x='60' y='90' font-family='Syne, sans-serif' font-size='35' font-weight='800' fill='none' stroke='rgba(10,10,12,0.06)' stroke-width='2'%3E;%29%3C/text%3E%3C/svg%3E");
+    transform: rotate(-12deg);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.about-container {
+    position: relative;
+    z-index: 2; 
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 50px;
+}
+
+/* Lewa kolumna: Kontener na tekst i wielkie logo */
+.about-tagline {
+    display: flex;
+    flex-direction: column; /* Układamy elementy jeden pod drugim */
+    align-items: flex-start;
+    position: relative;
+}
+
+/* Duży napis HAPPY CUP */
+.about-brand-text {
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 10vw, 8rem); 
+    line-height: 0.85;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+}
+
+/* NOWOŚĆ: Potężny, stojący prosto uśmieszek w pustej przestrzeni */
+/* Lewa kolumna: Kontener dostaje position: relative jako baza dla absolutnej buźki */
+.about-tagline {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    /* Dajemy kontenerowi min-height, żeby uśmieszek miał stabilne podłoże w pionie i niczego nie ucinało */
+    min-height: clamp(350px, 45vw, 500px); 
+}
+
+/* Duży napis HAPPY CUP – zostaje bez zmian */
+.about-brand-text {
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 10vw, 8rem); 
+    line-height: 0.85;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -4px;
+    z-index: 2;
+}
+
+/* NOWOŚĆ: Buźka trafia idealnie w punkt centralny wskazanej przestrzeni */
+.big-smiley {
+    font-family: var(--font-heading);
+    font-size: clamp(20rem, 14vw, 11rem); /* Jeszcze odrobinę większa, żeby zdominować środek */
+    line-height: 1;
+    font-weight: 800;
+    color: #0a0a0c;
+    
+    /* ABSOLUTNE CENTROWANIE POD TEKSTEM: */
+    position: absolute;
+    top: 85%;         /* Przesuwamy w dół poniżej napisu HAPPY CUP */
+    left: 45%;        /* Wyrównujemy do środka lewej strefy */
+    transform: translate(-50%, -50%); /* Centrujemy idealnie w punkcie osi */
+    
+    letter-spacing: -2px;
+    z-index: 2;
+    transition: var(--transition-smooth);
+    display: inline-block;
+}
+
+/* Hover dla wycentrowanej buźki – zachowuje swoją pozycję, tylko lekko puchnie */
+.big-smiley:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    text-shadow: 0 0 25px rgba(10, 10, 12, 0.2);
+}
+
+/* Poprawka dla mniejszych ekranów tabletowych i mobilnych */
+@media (max-width: 850px) {
+    .about-tagline {
+        align-items: center;
+        text-align: center;
+        min-height: auto; /* Na telefonach wracamy do naturalnego układu góra-dół */
+        padding-bottom: 20px;
+    }
+    .big-smiley {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        margin-top: 30px;
+    }
+    .big-smiley:hover {
+        transform: scale(1.08);
+    }
+}
+
+.about-content {
+    max-width: 650px;
+    text-align: left; 
+}
+
+.about-content h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+.about-content p {
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    font-weight: 400;
+    color: rgba(10, 10, 12, 0.85); 
+}
+
+.about-content .highlight-text {
+    font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+    font-weight: 600; 
+    line-height: 1.5;
+    color: #0a0a0c;
+    margin-top: 30px;
+    border-left: 4px solid #0a0a0c; 
+    padding-left: 20px;
+}
+
+@media (max-width: 850px) {
+    .about-container { flex-direction: column; gap: 40px; }
+    .about-tagline { line-height: 1; }
+    .mini-smiley { transform: rotate(0deg); margin-left: 15px; }
+}
+/* Kontener centrujący przycisk pod siatką */
+.portfolio-actions {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-top: 60px; /* Odstęp od kafelków */
+    position: relative;
+    z-index: 5;
+}
+
+/* Surowy, streetwearowy przycisk */
+.btn-more-projects {
+    display: inline-block;
+    padding: 18px 45px;
+    border: 2px solid #0a0a0c; /* Czarna, gruba ramka pasująca do jasnego tła sekcji */
+    color: #0a0a0c;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: transparent;
+    transition: var(--transition-smooth);
+}
+
+/* Hover: przycisk eksploduje energią brandu */
+.btn-more-projects:hover {
+    background-color: #0a0a0c; /* Przycisk zalewa się czernią */
+    color: var(--accent-color); /* Tekst staje się elektrycznie żółty */
+    border-color: #0a0a0c;
+    transform: translateY(-5px); /* Delikatne uniesienie w górę */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2), 0 0 20px rgba(255, 242, 0, 0.4);
+}
+
+/* --- 5. SITE FOOTER --- */
+.site-footer {
+    position: relative;
+    z-index: 4;
+    background-color: #050507; 
+    color: var(--text-main);
+    padding: 120px 8% 50px 8%;
+    border-top: 1px solid rgba(255, 252, 0, 0.1); 
+}
+
+.footer-container { max-width: 1200px; margin: 0 auto; }
+.footer-cta { margin-bottom: 90px; }
+
+.footer-cta h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 25px;
+}
+
+.footer-cta h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-main); 
+}
+
+.footer-mail {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--accent-color); 
+    text-decoration: none;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+    display: inline-block;
+}
+
+.footer-mail:hover {
+    transform: translateX(10px); 
+    text-shadow: 0 0 15px rgba(255, 242, 0, 0.6);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
+}
+
+.copyright { font-size: 0.85rem; color: var(--text-muted); letter-spacing: 1px; }
+
+.footer-socials .social-link {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-left: 30px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+}
+
+.footer-socials .social-link:hover { color: var(--accent-color); }
+
+@media (max-width: 768px) {
+    .footer-bottom { flex-direction: column-reverse; gap: 25px; text-align: center; }
+    .footer-socials .social-link { margin: 0 15px; }
+}
+
+/* Kontener na brief wewnątrz stopki */
+.footer-brief-wrapper {
+    width: 100%;
+    max-width: 850px;
+    margin: 60px 0 80px 0; /* Wyważone odstępy między nagłówkiem a dolną belką */
+    text-align: left;
+}
+
+.happy-brief-form {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 30px;
+}
+
+@media (max-width: 650px) { .form-group-row { flex-direction: column; gap: 35px; } }
+
+/* Układ trzech kolumn dla budżetu, czasu i telefonu */
+.form-group-row-three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    width: 100%;
+}
+
+@media (max-width: 850px) { .form-group-row-three { grid-template-columns: 1fr; gap: 35px; } }
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+}
+
+.form-field label {
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+/* Pola dostosowane do głębokiej czerni stopki */
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 16px;
+    background-color: #121216; /* Lekko jaśniejsza czerń dla odcięcia */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    border-radius: 0;
+    transition: var(--transition-smooth);
+    outline: none;
+}
+
+.form-field textarea { resize: vertical; }
+
+/* Interakcja z polami */
+.form-field input:hover,
+.form-field select:hover,
+.form-field textarea:hover {
+    border-color: rgba(255, 242, 0, 0.4);
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+    border-color: var(--accent-color);
+    background-color: #16161c;
+    box-shadow: 0 0 15px rgba(255, 242, 0, 0.1);
+}
+
+/* Przycisk wysyłki briefu */
+.form-submit-wrapper {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.btn-submit-brief {
+    padding: 20px 40px;
+    background-color: var(--accent-color);
+    color: #0a0a0c;
+    border: 2px solid var(--accent-color);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.btn-submit-brief:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 242, 0, 0.2);
+}
+
+/* --- CUSTOM KURSOR & LIGHTBOX VISUALS --- */
+@media (min-width: 769px) {
+    html, body, a, button, .project-card, .lightbox-close {
+        cursor: none !important;
+    }
+}
+
+.custom-cursor {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 10px;
+    height: 10px;
+    background-color: var(--accent-color); 
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999999; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 0;
+    font-weight: 800;
+    color: #0a0a0c;
+    transition: width 0.2s ease, height 0.2s ease, font-size 0.1s ease;
+}
+
+.custom-cursor.hover-project {
+    width: 80px;
+    height: 80px;
+    font-size: 0.8rem;
+    box-shadow: 0 0 25px rgba(255, 242, 0, 0.6);
+}
+
+.custom-cursor.hover-link {
+    width: 30px;
+    height: 30px;
+    background-color: transparent;
+    border: 2px solid var(--accent-color);
+}
+
+/* --- NOWOŚĆ: KLASA AKTYWOWANA TYLKO NA ŻÓŁTYM TLE --- */
+.custom-cursor.cursor-dark {
+    background-color: #0a0a0c !important; /* Kropka staje się czarna */
+    color: var(--accent-color) !important; /* Tekst w środku (gdyby był) stanie się żółty */
+}
+
+.custom-cursor.cursor-dark.hover-link {
+    background-color: transparent !important;
+    border-color: #0a0a0c !important; /* Obwódka linków też robi się czarna */
+}
+
+.video-lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(5, 5, 7, 0.98);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.video-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox-content {
+    width: 80%;
+    max-width: 1100px;
+    aspect-ratio: 16 / 9;
+    background-color: #000;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.8);
+}
+
+.lightbox-video { width: 100%; height: 100%; object-fit: contain; }
+
+.lightbox-close {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-size: 2rem;
+    color: var(--text-main);
+    z-index: 10001;
+    transition: var(--transition-smooth);
+}
+
+.lightbox-close:hover { color: var(--accent-color); transform: rotate(90deg); }
+
+/* --- 4. SEKCJA EKIPY (Skośne Crew & Ticker) --- */
+.crew-section {
+    /* Zwiększamy górny i dolny padding, żeby skosy nie ucięły nam zawartości */
+    padding: 240px 5% 200px 5%;
+    background-color: #0a0a0c; 
+    color: var(--text-main);
+    
+    /* TRICK 1: Ścinamy sekcję pod kątem pasującym do reszty układanki */
+    clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 calc(100% - 6vw));
+    margin-top: -6vw; 
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+}
+
+.crew-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.crew-section .white-title {
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+}
+
+.crew-section .white-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin-top: 15px;
+}
+
+.crew-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+}
+
+@media (max-width: 950px) {
+    .crew-grid { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+}
+@media (max-width: 550px) {
+    .crew-grid { grid-template-columns: 1fr; }
+}
+
+.crew-card {
+    text-align: left;
+    transition: var(--transition-smooth);
+}
+
+.crew-photo-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4; 
+    background-color: #121216;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: var(--transition-smooth);
+}
+
+.crew-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%) contrast(120%); 
+    transition: var(--transition-smooth);
+}
+
+.crew-role-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 242, 0, 0.9); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition-smooth);
+    transform: translateY(20px);
+}
+
+.crew-role-overlay span {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #0a0a0c;
+    letter-spacing: 2px;
+    transform: scale(0.8);
+    transition: var(--transition-smooth);
+}
+
+.crew-card:hover .crew-photo {
+    filter: grayscale(0%) contrast(100%); 
+    transform: scale(1.05);
+}
+
+.crew-card:hover .crew-photo-wrapper {
+    border-color: var(--accent-color);
+    box-shadow: 0 15px 30px rgba(255, 242, 0, 0.15);
+}
+
+.crew-card:hover .crew-role-overlay {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.crew-card:hover .crew-role-overlay span {
+    transform: scale(1);
+}
+
+.crew-name {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 20px;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.crew-spec {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 5px;
+    font-weight: 400;
+}
+/* --- NOWY DYNAMICZNY SEPARATOR (Skośny Ticker Reagujący na Scroll) --- */
+.dynamic-separator-ticker {
+    width: 100vw;
+    background-color: #050507; /* Głęboka, odcinająca czerń */
+    padding: 40px 0;
+    position: relative;
+    z-index: 10; /* Wyskakuje nad skosy sekcji obok */
+    overflow: hidden;
+    
+    /* Agresywne skoszenie całego paska w poprzek innych skosów */
+    transform: rotate(3deg) translateY(-2vw);
+    margin-bottom: -4vw;
+    border-top: 2px solid var(--accent-color);
+    border-bottom: 2px solid var(--accent-color);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+
+.ticker-marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+}
+
+.ticker-text-track {
+    display: flex;
+    white-space: nowrap;
+    /* Łączymy klasyczną animację w pętli z nowoczesną technologią scroll-timeline */
+    animation: marqueeLoop 30s linear infinite;
+}
+
+.ticker-text-track span {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 5vw, 4rem); /* Potężne, wielkie napisy plakatowe */
+    font-weight: 800;
+    text-transform: uppercase;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-main); /* Kontury napisów */
+    padding: 0 40px;
+    letter-spacing: 2px;
+    transition: color 0.3s ease, -webkit-text-stroke 0.3s ease;
+}
+
+/* Magia interakcji – po najechaniu myszką napisy wypełniają się żółcią i dostają blasku */
+.ticker-text-track span:hover {
+    color: var(--accent-color);
+    -webkit-text-stroke: 1.5px var(--accent-color);
+    text-shadow: 0 0 20px rgba(255, 242, 0, 0.6);
+}
+
+/* KLASYCZNA PĘTLA DLA PROSTEGO RUCHU W LEWO */
+@keyframes marqueeLoop {
+    0% { transform: translate3d(0, 0, 0); }
+    100% { transform: translate3d(-50%, 0, 0); } /* Przesunięcie o połowę długości dla idealnego zapętlenia */
+}
+
+/* NOWOCZESNY TRICK: Jeśli przeglądarka wspiera animacje scrolla, podkręcamy prędkość podczas przewijania! */
+@supports (animation-timeline: scroll()) {
+    .ticker-marquee {
+        /* Przewijanie strony fizycznie wpływa na tempo przesunięcia */
+        animation: speedUpScroll linear both;
+        animation-timeline: scroll(root);
+    }
+}
+
+@keyframes speedUpScroll {
+    0% { transform: translateX(50px); }
+    100% { transform: translateX(-150px); }
+}
+
+/* USUWANIE STARYCH ŚMIECI: Upewnij się, że z sekcji .crew-section usunąłeś stary margin lub stare overflow, jeśli były problemy */
+.crew-section {
+    padding: 220px 5% 160px 5% !important;
+    clip-path: polygon(0 0, 100% 6vw, 100% 100%, 0 100%) !important; /* Prostujemy dół crew, bo nasz nowy pasek zrobi lepsze cięcie! */
+}
+
+/* --- WYSKAKUJĄCE BIO EKIPY (CREW LIGHTBOX) --- */
+.crew-lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(5, 5, 7, 0.98);
+    z-index: 10005; /* Wyżej niż menu i video lightbox */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s;
+    padding: 30px;
+}
+
+.crew-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.crew-lightbox-container {
+    width: 90%;
+    max-width: 1000px;
+    background-color: #121216;
+    border: 1px solid rgba(255, 252, 0, 0.1);
+    display: flex;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+    transform: translateY(30px);
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.crew-lightbox.open .crew-lightbox-container {
+    transform: translateY(0);
+}
+
+/* Lewa strona - zdjęcie */
+.crew-lightbox-left {
+    width: 40%;
+    position: relative;
+    aspect-ratio: 3 / 4;
+}
+
+.cl-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: contrast(110%);
+}
+
+/* Prawa strona - treść CV */
+.crew-lightbox-right {
+    width: 60%;
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+
+.cl-role {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.cl-name {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.1;
+    margin: 10px 0 20px 0;
+}
+
+.cl-divider {
+    width: 50px;
+    height: 2px;
+    background-color: var(--text-main);
+    margin-bottom: 25px;
+}
+
+.cl-bio {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 35px;
+}
+
+.cl-skills-box h4 {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.cl-skills {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    line-height: 1.4;
+}
+
+.crew-lightbox-close {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    font-size: 2rem;
+    color: var(--text-main);
+    cursor: pointer;
+    z-index: 10006;
+    transition: var(--transition-smooth);
+}
+
+.crew-lightbox-close:hover {
+    color: var(--accent-color);
+    transform: rotate(90deg);
+}
+
+/* Dostosowanie do smartfonów */
+@media (max-width: 800px) {
+    .crew-lightbox-container { flex-direction: column; max-height: 90vh; overflow-y: auto; }
+    .crew-lightbox-left { width: 100%; aspect-ratio: 16 / 9; }
+    .crew-lightbox-right { width: 100%; padding: 30px; }
+    .crew-lightbox-close { top: 20px; right: 20px; color: #fff; background: rgba(0,0,0,0.5); width: 40px; height: 40px; display:flex; align-items:center; justify-content:center; border-radius:50%; }
+}
+
+/* ==========================================================================
+   SUBPAGE: OFERTA / PRICING STYLES
+   ========================================================================== */
+
+/* Nagłówek strony ofertowej */
+.offer-hero {
+    width: 100%;
+    min-height: 50vh;
+    padding: 200px 5% 80px 5%;
+    display: flex;
+    align-items: flex-end;
+    background-color: #0a0a0c;
+}
+
+.offer-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.offer-title span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-main);
+}
+
+.offer-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-muted);
+    margin-top: 25px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Sekcja z cennikiem */
+.packages-section {
+    padding: 100px 5% 180px 5%;
+    background-color: #f5f5f7; /* Przejście w jasny, kontrastowy mat */
+    color: #0a0a0c;
+    clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+    margin-top: -4vw;
+    position: relative;
+    z-index: 2;
+}
+
+.packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+@media (max-width: 950px) { .packages-grid { grid-template-columns: 1fr; gap: 30px; } }
+
+/* Pojedyncza karta pakietu */
+.package-card {
+    background-color: #0a0a0c; /* Kontra: czarne pakiety na jasnym tle */
+    color: var(--text-main);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: var(--transition-smooth);
+}
+
+/* Wyróżniony pakiet komercyjny (środkowy) */
+/* Pojedyncza karta pakietu – na start wszystkie są identycznie czarne i surowe */
+.package-card {
+    background-color: #0a0a0c; 
+    color: var(--text-main);
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.08); /* Delikatna, spójna ramka dla każdego */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: var(--transition-smooth);
+}
+
+/* Środkowy pakiet (wyróżniony) – na start dostosowuje się do reszty, ukrywamy żółtą ramkę */
+.package-card.featured-pack {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transform: none; /* Resetujemy bazowe powiększenie */
+}
+
+/* --- INTERAKCJA HOVER (EFEKT PODŚWIETLENIA) --- */
+
+/* Standardowy hover dla pakietu 01 i 03 */
+.package-card:hover {
+    transform: translateY(-10px);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Dedykowany, potężny hover dla pakietu środkowego (02) – eksploduje żółcią dopiero po najechaniu! */
+.package-card.featured-pack:hover {
+    transform: scale(1.03) translateY(-10px); /* Delikatne wysunięcie i powiększenie komercji */
+    border-color: var(--accent-color); /* Neonowa żółć aktywuje się w punkt */
+    box-shadow: 0 30px 60px rgba(255, 242, 0, 0.15), 0 0 20px rgba(255, 242, 0, 0.05);
+}
+
+.pack-features ul {
+    list-style: none;
+}
+
+.pack-features li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+}
+
+/* Nasz customowy, żółty punkt listy */
+.pack-features li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.pack-price {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: auto; /* Przyciska cenę zawsze do dołu karty */
+    padding-top: 20px;
+    border-top: 1px dashed rgba(255,255,255,0.1);
+}
+
+/* Interakcja kursor-karta oferty */
+.package-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+}
+.featured-pack:hover {
+    transform: scale(1.03) translateY(-10px);
+    box-shadow: 0 30px 60px rgba(255, 242, 0, 0.1);
+}
+
+/* --- AKTUALIZACJA OFERTA HERO (Kinowy Gradient pod Menu) --- */
+.offer-hero {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Wstrzykujemy identyczny gradient maskujący i cieniujący jak w sekcji wideo */
+.offer-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(10, 10, 12, 0.7) 0%, rgba(10, 10, 12, 0) 100%),
+                linear-gradient(to top, var(--bg-color) 5%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.offer-hero-content {
+    position: relative;
+    z-index: 2; /* Wyciągamy napisy nad gradient */
+}
+
+
+/* --- STYLIZACJA STRZAŁKI POWROTU DO GÓRY (BACK TO TOP) --- */
+.btn-back-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    width: 50px;
+    height: 50px;
+    background-color: #0a0a0c;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    font-size: 1.5rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999; /* Bardzo wysoko, ale pod wyskakującym Bio/Filmem */
+    
+    /* Na start ukryta */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: var(--transition-smooth);
+}
+
+/* Klasa aktywowana przez JS po przewinięciu ekranu */
+.btn-back-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Hover: przycisk reaguje energią Happy Cup */
+.btn-back-to-top:hover {
+    background-color: var(--accent-color);
+    color: #0a0a0c;
+    border-color: var(--accent-color);
+    box-shadow: 0 10px 25px rgba(255, 242, 0, 0.3);
+}
+
+/* RWD dla mniejszych ekranów – przesuwamy delikatnie wyżej, żeby nie zasłaniała treści na telefonie */
+@media (max-width: 768px) {
+    .btn-back-to-top {
+        bottom: 20px;
+        right: 20px;
+        width: 45px;
+        height: 45px;
+    }
+}
+
+/* ==========================================================================
+   SUBPAGE: INDIVIDUAL PROJECT TEMPLATE
+   ========================================================================== */
+
+/* Pełnowymiarowy baner u góry */
+.project-hero {
+    width: 100%;
+    height: 80vh;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 5% 80px 5%;
+    overflow: hidden;
+}
+
+.project-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.p-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(40%) contrast(110%);
+}
+
+/* Maskowanie dołu i góry gradientem – identycznie jak w wideo */
+.project-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(10, 10, 12, 0.7) 0%, rgba(10, 10, 12, 0) 100%),
+                linear-gradient(to top, #0a0a0c 0%, transparent 50%);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.project-hero-content {
+    position: relative;
+    z-index: 3;
+    max-width: 900px;
+}
+
+.project-category {
+    font-size: 0.85rem;
+    color: var(--accent-color);
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.project-main-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    margin-top: 15px;
+    letter-spacing: -1px;
+}
+
+/* Opis i metryka techniczna (Dwie kolumny) */
+.project-details-section {
+    padding: 100px 5%;
+    background-color: #0a0a0c;
+}
+
+.project-details-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 80px;
+}
+
+@media (max-width: 850px) {
+    .project-details-container { flex-direction: column; gap: 40px; }
+}
+
+.project-meta-left {
+    width: 60%;
+}
+@media (max-width: 850px) { .project-meta-left { width: 100%; } }
+
+.project-meta-left h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 30px;
+}
+
+.project-meta-left h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 3px;
+    background-color: var(--accent-color);
+    margin-top: 10px;
+}
+
+.project-description {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+}
+
+.project-meta-right {
+    width: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+@media (max-width: 850px) { .project-meta-right { width: 100%; } }
+
+.meta-credit-box h3 {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+.meta-credit-box p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.meta-credit-box p strong {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+/* --- ASYMETRYCZNA GALERIA (STREETWEAR BRUTALISM GRID) --- */
+.project-gallery-section {
+    padding: 120px 5% 180px 5%;
+    background-color: #f5f5f7; /* Ponownie odcinamy się jasnym, surowym matem */
+    color: #0a0a0c;
+    clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 100%);
+    margin-top: -4vw;
+}
+
+.gallery-title-wrapper {
+    max-width: 1200px;
+    margin: 0 auto 60px auto;
+}
+
+.project-gallery-section .white-title {
+    color: #0a0a0c;
+}
+.project-gallery-section .white-title::after {
+    background-color: #0a0a0c;
+}
+
+.project-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.gallery-item {
+    overflow: hidden;
+    background-color: #0a0a0c;
+    border: 1px solid rgba(0,0,0,0.05);
+    aspect-ratio: 16 / 10;
+    transition: var(--transition-smooth);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(20%) contrast(105%);
+    transition: var(--transition-smooth);
+}
+
+/* Dynamiczne modyfikatory wielkości kafli dla unikania nudnych rzędów */
+.gallery-item.item-wide {
+    grid-column: span 2;
+}
+
+.gallery-item.item-tall {
+    grid-row: span 2;
+    aspect-ratio: auto;
+    height: 100%;
+}
+
+@media (max-width: 850px) {
+    .project-gallery-grid { grid-template-columns: 1fr; }
+    .gallery-item.item-wide { grid-column: span 1; }
+    .gallery-item.item-tall { grid-row: span 1; height: auto; aspect-ratio: 16/10; }
+}
+
+/* Hover na kadry – odzyskują pełne nasycenie i lekko się przybliżają */
+.gallery-item:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    border-color: #0a0a0c;
+}
+
+.gallery-item:hover img {
+    filter: grayscale(0%) contrast(100%);
+    transform: scale(1.03);
+}
+
+/* Styl dla małego dopisku na dole hoveru kafelka */
+.project-go-premium {
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+/* Upewniamy się, że link blokowy .project-card nie ma domyślnego podkreślenia tekstu */
+a.project-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+/* --- SEKCJA WIDEO NA PODSTRONIE PROJEKTU (ŻÓŁTA KONTRA) --- */
+.watch-video-section {
+    width: 100%;
+    background-color: var(--accent-color); /* Nasza jaskrawa elektryczna żółć */
+    padding: 120px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 4;
+    
+    /* Agresywne, asymetryczne skosy odcinające wideo od czerni i galerii */
+    clip-path: polygon(0 4vw, 100% 0, 100% 100%, 0 calc(100% - 4vw));
+    margin-top: -4vw;
+    margin-bottom: -4vw;
+}
+
+.watch-video-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    /* Pancerne rzucenie cienia pod odtwarzacz, żeby odklejał się od żółtego tła */
+    box-shadow: 0 40px 90px rgba(10, 10, 12, 0.5);
+    background-color: #0a0a0c;
+}
+
+/* Zachowanie idealnych proporcji kinowych 16:9 dla każdego ekranu */
+.video-player-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* Matematyczne 16:9 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-player-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    /* Surowy, brutalistyczny filtr podbijający kinowy kontrast filmu */
+    filter: contrast(102%) brightness(98%);
+}
+
+/* ==========================================================================
+   SUBPAGE: PEŁNA BIBLIOTEKA PORTFOLIO (ARCHIVE GRIDS)
+   ========================================================================== */
+
+.archive-hero {
+    width: 100%;
+    min-height: 45vh;
+    padding: 200px 5% 40px 5%;
+    display: flex;
+    align-items: flex-end;
+    background-color: #0a0a0c;
+}
+
+.archive-title {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: -2px;
+}
+
+.archive-title span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--text-main);
+}
+
+.archive-subtitle {
+    font-size: clamp(0.9rem, 1.8vw, 1.2rem);
+    color: var(--text-muted);
+    margin-top: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Przyciski filtrów */
+.filter-section {
+    padding: 40px 5% 20px 5%;
+    background-color: #0a0a0c;
+}
+
+.filter-buttons {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.filter-btn {
+    padding: 12px 24px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-color);
+    color: var(--accent-color);
+}
+
+/* Aktywny filtr dostaje pełną żółć brandu */
+.filter-btn.active {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    color: #0a0a0c;
+}
+
+/* Siatka archiwum (Zoptymalizowana pod większą ilość kafli) */
+.archive-grid-section {
+    padding: 40px 5% 150px 5%;
+    background-color: #0a0a0c;
+}
+
+.archive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.archive-item {
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease;
+}
+
+.project-tag {
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+@media (max-width: 900px) { .archive-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .archive-grid { grid-template-columns: 1fr; } }

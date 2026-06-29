@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wszystkie Projekty | HAPPY CUP</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage-body">
+
+    <header class="site-header">
+        <div class="logo"><a href="index.html" style="text-decoration: none; color: inherit;">HAPPY CUP</a> <span class="logo-icon">;)</span></div>
+        <nav class="nav-menu">
+            <a href="portfolio.html" class="nav-link active-page" style="color: var(--accent-color);">Projekty</a>
+            <a href="index.html#o-nas" class="nav-link">O nas</a>
+            <a href="oferta.html" class="nav-link">Oferta</a>
+            <a href="index.html#kontakt" class="nav-link">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="archive-hero">
+            <div class="archive-hero-content">
+                <h1 class="archive-title">Pełna <br><span>Biblioteka.</span></h1>
+                <p class="archive-subtitle">Wszystkie produkcje, wycięte kadry i postprodukcja w jednym miejscu.</p>
+            </div>
+        </section>
+
+        <section class="filter-section">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Wszystko</button>
+                <button class="filter-btn" data-filter="gastro">Gastronomia / Reels</button>
+                <button class="filter-btn" data-filter="mv">Teledyski / Shorty</button>
+                <button class="filter-btn" data-filter="vfx">VFX & Art</button>
+            </div>
+        </section>
+
+        <section class="archive-grid-section">
+            <div class="archive-grid">
+                
+
+                <a href="projekty/projekt-kubek.html" class="project-card archive-item" data-category="mv">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/TOM__-0841.jpg" alt="Kubek">
+                        <div class="project-hover-info">
+                            <h3>Kubek</h3>
+                            <p>Short Film</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="projekty/projekt-chai-promo.html" class="project-card archive-item" data-category="gastro">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/TOM__-1253.jpg" alt="Chai Promo">
+                        <div class="project-hover-info">
+                            <h3>Chai Promo</h3>
+                            <p>Dynamic gastro reels</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="projekty/projekt-co-robisz.html" class="project-card archive-item" data-category="mv">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/film2.jpg" alt="Co robisz?">
+                        <div class="project-hover-info">
+                            <h3>Co robisz?</h3>
+                            <p>Short Film</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px;">
+                <p class="copyright">© 2026 HAPPY CUP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="btn-back-to-top">↑</button>
+    <div class="custom-cursor"></div>
+
+    <script>
+        const header = document.querySelector('.site-header');
+        const backToTopBtn = document.querySelector('.btn-back-to-top');
+        const cursor = document.querySelector('.custom-cursor');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const archiveItems = document.querySelectorAll('.archive-item');
+
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+
+            if (window.pageYOffset > 300) backToTopBtn.classList.add('visible');
+            else backToTopBtn.classList.remove('visible');
+        });
+
+        backToTopBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+        window.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.querySelectorAll('.archive-item').forEach(card => {
+            card.addEventListener('mouseenter', () => { cursor.classList.add('hover-project'); cursor.textContent = "VIEW"; });
+            card.addEventListener('mouseleave', () => { cursor.classList.remove('hover-project'); cursor.textContent = ""; });
+        });
+
+        document.querySelectorAll('.nav-link, .logo, .social-link, .filter-btn, .btn-back-to-top').forEach(link => {
+            link.addEventListener('mouseenter', () => cursor.classList.add('hover-link'));
+            link.addEventListener('mouseleave', () => cursor.classList.remove('hover-link'));
+        });
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filterValue = btn.getAttribute('data-filter');
+
+                archiveItems.forEach(item => {
+                    if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                        item.style.display = 'block';
+                        setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 10);
+                    } else {
+                        item.style.opacity = '0';
+                        item.style.transform = 'scale(0.95)';
+                        setTimeout(() => { item.style.display = 'none'; }, 300);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

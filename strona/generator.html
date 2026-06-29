@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>HAPPY CUP ;) | Generator Podstron</title>
+    <style>
+        body { background-color: #0a0a0c; color: #f5f5f7; font-family: 'Arial', sans-serif; padding: 40px 5%; margin: 0; }
+        .container { max-width: 700px; margin: 0 auto; background: #16161a; padding: 40px; border-radius: 8px; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+        h1 { color: #fff200; margin-top: 0; font-size: 28px; text-transform: uppercase; letter-spacing: -1px; }
+        p.sub { color: #a0a0a5; font-size: 12px; margin-bottom: 30px; text-transform: uppercase; font-weight: bold; }
+        .form-group { display: flex; flex-direction: column; margin-bottom: 20px; }
+        label { font-size: 11px; font-weight: bold; text-transform: uppercase; color: #a0a0a5; margin-bottom: 8px; letter-spacing: 1px; }
+        input, select, textarea { background-color: #0d0d11; color: #fff; border: 1px solid #33333b; padding: 12px; font-size: 14px; border-radius: 4px; outline: none; }
+        input:focus, select:focus, textarea:focus { border-color: #fff200; }
+        button { width: 100%; background-color: #fff200; color: #0a0a0c; border: none; padding: 16px; font-size: 14px; font-weight: bold; text-transform: uppercase; cursor: pointer; margin-top: 20px; border-radius: 4px; transition: 0.2s; }
+        button:hover { background-color: #e6da00; transform: translateY(-2px); }
+        .output-box { margin-top: 30px; background: #0d0d11; padding: 20px; border: 1px dashed #fff200; display: none; }
+        textarea.code-out { width: 100%; background: #000; color: #fff200; font-family: monospace; padding: 10px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>HAPPY CUP  ;)</h1>
+        <p class="sub">Niezawodny Generator HTML (Wersja Przeglądarkowa)</p>
+        
+        <form id="generatorForm">
+            <div class="form-group"><label>Nazwa Projektu *</label><input type="text" id="title" placeholder="np. Gyozilla Gdańsk" required></div>
+            <div class="form-group"><label>Kategoria *</label><input type="text" id="category" placeholder="np. Dynamic Gastro Reels" required></div>
+            <div class="form-group">
+                <label>Filtr do portfolio.html</label>
+                <select id="filt">
+                    <option value="gastro">gastro (Gastronomia)</option>
+                    <option value="mv">mv (Teledyski)</option>
+                    <option value="vfx">vfx (VFX & Art)</option>
+                </select>
+            </div>
+            <div class="form-group"><label>Opis Projektu</label><textarea id="desc" rows="3" placeholder="Opisz wizję i klimat..."></textarea></div>
+            <div class="form-group"><label>Link Embed Wideo (YouTube/Vimeo)</label><input type="text" id="video_url" value="https://www.youtube.com/embed/dQw4w9WgXcQ"></div>
+            <div class="form-group"><label>Zdjęcie Główne (np. film1.jpg)</label><input type="text" id="hero_img" placeholder="np. gyozilla-hero.jpg"></div>
+            <div class="form-group"><label>Kadry Galerii (rozdziel przecinkami)</label><input type="text" id="gallery_raw" placeholder="kadr1.jpg, kadr2.jpg, kadr3.jpg"></div>
+            
+            <button type="button" onclick="generateProject()">Wygeneruj plik i kod portfolio</button>
+        </form>
+
+        <div id="outputSection" class="output-box">
+            <h3 style="color: #fff200; margin-top: 0;">KROK 2: DODAJ DO PORTFOLIO</h3>
+            <p style="font-size: 13px; color: #a0a0a5;">Skopiuj poniższy kod i wklej go do pliku <strong style="color:#fff;">portfolio.html</strong> zaraz pod znacznikiem <code style="color:#fff200;">&lt;div class="archive-grid"&gt;</code>:</p>
+            <textarea id="portfolioCode" class="code-out" rows="6" readonly></textarea>
+        </div>
+    </div>
+
+    <script>
+        function generateProject() {
+            const title = document.getElementById('title').value.trim();
+            const category = document.getElementById('category').value.trim();
+            const filt = document.getElementById('filt').value;
+            const desc = document.getElementById('desc').value.trim();
+            const video_url = document.getElementById('video_url').value.trim();
+            const hero_img = document.getElementById('hero_img').value.trim() || "film1.jpg";
+            const gallery_raw = document.getElementById('gallery_raw').value.trim();
+
+            if (!title || !category) {
+                alert("Nazwa projektu i Kategoria są wymagane!");
+                return;
+            }
+
+            const slug = title.toLowerCase().replace(/[^a-z0-9_-]/g, '').replace(/\s+/g, '-');
+            const filename = `projekt-${slug}.html`;
+
+            // Generowanie galerii
+            let gallery_html = "";
+            if (gallery_raw) {
+                const items = gallery_raw.split(',').map(i => i.trim()).filter(i => i);
+                items.forEach((img, i) => {
+                    let modifier = "";
+                    if (i % 4 === 0) modifier = " item-wide";
+                    else if (i % 4 === 3) modifier = " item-tall";
+                    gallery_html += `                <div class="gallery-item${modifier}"><img src="../assets/img/${img}" alt="Kadr"></div>\n`;
+                });
+            }
+
+            // Szablon kodu podstrony HTML
+            const html_template = `<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title} | HAPPY CUP</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="subpage-body">
+    <header class="site-header">
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">HAPPY CUP</a> <span class="logo-icon">;)</span></div>
+        <nav class="nav-menu">
+            <a href="../portfolio.html" class="nav-link">Projekty</a>
+            <a href="../index.html#o-nas" class="nav-link">O nas</a>
+            <a href="../oferta.html" class="nav-link">Oferta</a>
+            <a href="../index.html#kontakt" class="nav-link">Kontakt</a>
+        </nav>
+    </header>
+    <main>
+        <section class="project-hero">
+            <div class="project-hero-bg"><img src="../assets/img/${hero_img}" alt="Hero Image" class="p-hero-img"></div>
+            <div class="project-hero-content"><span class="project-category">${category.toUpperCase()}</span><h1 class="project-main-title">${title.toUpperCase()}</h1></div>
+        </section>
+        <section class="project-details-section">
+            <div class="project-details-container">
+                <div class="project-meta-left"><h2>O Projekcie</h2><p class="project-description">${desc}</p></div>
+                <div class="project-meta-right">
+                    <div class="meta-credit-box"><h3>EKIPA</h3><p><strong>Reżyseria:</strong> Happy Cup Crew</p><p><strong>Zdjęcia:</strong> Happy Cup Crew</p></div>
+                    <div class="meta-credit-box"><h3>ARSENAŁ</h3><p><strong>Kamera:</strong> Sony Alpha 7 III (S-Log)</p><p><strong>Postprodukcja:</strong> Blender, Nuke</p></div>
+                </div>
+            </div>
+        </section>
+        <section id="project-video-watch" class="watch-video-section">
+            <div class="watch-video-container"><div class="video-player-wrapper"><iframe src="${video_url}" frameborder="0" allowfullscreen></iframe></div></div>
+        </section>
+        <section class="project-gallery-section">
+            <div class="gallery-title-wrapper"><h2 class="section-title white-title">Kadry & Backstage</h2></div>
+            <div class="project-gallery-grid">
+${gallery_html}            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="footer-container"><div class="footer-bottom"><p class="copyright">© 2026 HAPPY CUP. All rights reserved.</p></div></div></footer>
+    <button class="btn-back-to-top">↑</button>
+    <div class="custom-cursor"></div>
+</body>
+</html>
+
+<script>
+            // Automatyczne pobieranie pliku na dysk
+            const blob = new Blob([html_template], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+
+            // Generowanie kodu dla portfolio.html do skopiowania
+            const portfolio_item_code = `                <a href="projekty/${filename}" class="project-card archive-item" data-category="${filt}">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/${hero_img}" alt="${title}">
+                        <div class="project-hover-info">
+                            <h3>${title}</h3>
+                            <p>${category}</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>`;
+
+            document.getElementById('portfolioCode').value = portfolio_item_code;
+            document.getElementById('outputSection').style.display = 'block';
+        }
+    </script>
+</body>
+</html>

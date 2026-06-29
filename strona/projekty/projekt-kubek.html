@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kubek | HAPPY CUP</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="subpage-body">
+    <header class="site-header">
+        <div class="logo"><a href="../index.html" style="text-decoration: none; color: inherit;">HAPPY CUP</a> <span class="logo-icon">;)</span></div>
+        <nav class="nav-menu">
+            <a href="../portfolio.html" class="nav-link">Projekty</a>
+            <a href="../index.html#o-nas" class="nav-link">O nas</a>
+            <a href="../oferta.html" class="nav-link">Oferta</a>
+            <a href="../index.html#kontakt" class="nav-link">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="project-hero">
+            <div class="project-hero-bg"><img src="../assets/img/TOM__-0841.jpg" alt="Hero Image" class="p-hero-img"></div>
+            <div class="project-hero-content"><span class="project-category">SHORT FILM</span><h1 class="project-main-title">KUBEK</h1></div>
+        </section>
+
+        <section class="project-details-section">
+            <div class="project-details-container">
+                <div class="project-meta-left"><h2>O Projekcie</h2><p class="project-description">Krótki metraż opowiadajacy o toksyczności w samotności</p></div>
+                <div class="project-meta-right">
+                    <div class="meta-credit-box"><h3>EKIPA</h3><p><strong>Reżyseria / Scenariusz:</strong> Tomasz Rompczyk/Tomasz Rompczyk, Dawid Żabiełowicz</p><p><strong>Zdjęcia:</strong> Alan Lisewski</p><p><strong>Postprodukcja & VFX:</strong> Maciej Hebel, Dawid Żabiełowicz</p></div>
+                    <div class="meta-credit-box"><h3>ARSENAŁ</h3><p><strong>Kamera:</strong> Sony Alpha 6700 (S-Log Profile)</p><p><strong>Stabilizacja:</strong> Gimbal</p><p><strong>Postprodukcja:</strong> DaVinci Resolve</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="project-video-watch" class="watch-video-section">
+            <div class="watch-video-container"><div class="video-player-wrapper"><iframe src="wkleje go" frameborder="0" allowfullscreen></iframe></div></div>
+        </section>
+
+        <section class="project-gallery-section">
+            <div class="gallery-title-wrapper"><h2 class="section-title white-title">Kadry & Backstage</h2></div>
+            <div class="project-gallery-grid">                <div class="gallery-item item-wide"><img src="../assets/img/TOM__-0951.jpg" alt="Kadr"></div>
+                <div class="gallery-item"><img src="../assets/img/TOM__-1116.jpg" alt="Kadr"></div>
+                <div class="gallery-item"><img src="../assets/img/TOM04706.jpg" alt="Kadr"></div>
+                <div class="gallery-item item-tall"><img src="../assets/img/TOM04983.jpg" alt="Kadr"></div>
+                <div class="gallery-item item-wide"><img src="../assets/img/TOM04906.jpg" alt="Kadr"></div>
+</div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-bottom" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 40px;">
+                <p class="copyright">© 2026 HAPPY CUP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="btn-back-to-top">↑</button>
+    <div class="custom-cursor"></div>
+   <script>
+    const header = document.querySelector('.site-header');
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 50) { header.classList.add('scrolled'); }
+        else { header.classList.remove('scrolled'); }
+    });
+
+    const backToTopBtn = document.querySelector('.btn-back-to-top');
+    window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) { backToTopBtn.classList.add('visible'); }
+        else { backToTopBtn.classList.remove('visible'); }
+    });
+    backToTopBtn.addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+    const cursor = document.querySelector('.custom-cursor');
+    window.addEventListener('mousemove', function(e) {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+    });
+    document.querySelectorAll('.nav-link, .logo, .gallery-item, .btn-back-to-top').forEach(link => {
+        link.addEventListener('mouseenter', () => cursor.classList.add('hover-link'));
+        link.addEventListener('mouseleave', () => cursor.classList.remove('hover-link'));
+    });
+</script>
+</body>
+</html>

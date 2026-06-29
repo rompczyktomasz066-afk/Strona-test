@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Cup | Portfolio Filmowe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. NAWIGACJA (MENU) -->
+    <header class="site-header">
+        <div class="logo">HAPPY CUP <span class="logo-icon">;)</span></div>
+        <nav class="nav-menu">
+            <a href="#projekty" class="nav-link">Projekty</a>
+            <a href="#o-nas" class="nav-link">O nas</a>
+            <a href="oferta.html" class="nav-link">Oferta</a>
+            <a href="#kontakt" class="nav-link">Kontakt</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 2. HERO SECTION -->
+        <section class="hero-section">
+            <div class="video-container">
+                <video autoplay muted loop playsinline class="hero-video">
+                    <source src="sciezka-do-waszego-showreela.mp4" type="video/mp4">
+                    Twoja przeglądarka nie obsługuje wideo.
+                </video>
+                <div class="video-overlay"></div>
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="animated-line">
+                        <span>Tworzymy</span>
+                    </span>
+                    <br>
+                    <span class="animated-line">
+                        <span class="highlight">Obrazy, Które Zostają</span>
+                    </span>
+                </h1>
+                <p class="hero-subtitle">Studencki projekt produkcji filmowej</p>
+                <a href="#projekty" class="btn-scroll">Zobacz portfolio</a>
+            </div>
+        </section>
+
+        <!-- 3. SIATKA PORTFOLIO -->
+        <section id="projekty" class="portfolio-section">
+            <h2 class="section-title">Wybrane Produkcje</h2>
+            
+            <div class="projects-grid">
+    
+    <a href="projekty/projekt-kubek.html" class="project-card archive-item" data-category="mv">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/TOM__-0841.jpg" alt="Kubek">
+                        <div class="project-hover-info">
+                            <h3>Kubek</h3>
+                            <p>Short Film</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>
+    <!-- Projekt 1 -->
+     <a href="projekty/projekt-chai-promo.html" class="project-card archive-item" data-category="gastro">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/TOM__-1253.jpg" alt="Chai Promo">
+                        <div class="project-hover-info">
+                            <h3>Chai Promo</h3>
+                            <p>Dynamic gastro reels</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>
+
+                <a href="projekty/projekt-co-robisz.html" class="project-card archive-item" data-category="mv">
+                    <div class="project-thumbnail">
+                        <img src="assets/img/film2.jpg" alt="Co robisz?">
+                        <div class="project-hover-info">
+                            <h3>Co robisz?</h3>
+                            <p>Short Film</p>
+                            <span class="project-tag">ZOBACZ PROJEKT →</span>
+                        </div>
+                    </div>
+                </a>
+
+</div>
+            <!-- ... koniec siatki <div class="projects-grid"> ... -->
+            </div>
+
+            <!-- NOWOŚĆ: Przycisk kierujący do pełnego portfolio -->
+            <div class="portfolio-actions">
+                <a href="portfolio.html" class="btn-more-projects">Zobacz pełne portfolio</a>
+            </div>
+        </section>
+        <!-- 4. SEKCJA: EKIPA (CREW) -->
+        <section id="ekipa" class="crew-section">
+            <div class="crew-container">
+                <h2 class="section-title white-title">Ekipa</h2>
+                <div class="crew-grid">
+            <div class="crew-card" 
+                 data-name="Tomasz Rompczyk" 
+                 data-role="REŻYSERIA / SCENARIUSZ / FOTOGRAFIA" 
+                 data-bio="Od lat zafascynowany kinem nowej fali i surowym montażem teledyskowym. W projektach Happy Cup odpowiadam za to, aby każda historia miała swój bezkompromisowy, wizualny pazur i trzymała widza w napięciu od pierwszej do ostatniej sekundy."
+                 data-skills="Scenopisarstwo, Reżyseria, Praca z aktorem, Fotosy"
+                 data-img="assets/img/TOM04641.jpg">
+                <div class="crew-photo-wrapper">
+                    <img src="assets/img/TOMEK.jpg" alt="Tomasz Rompczyk" class="crew-photo">
+                    <div class="crew-role-overlay"><span>TOMEK</span></div>
+                </div>
+                <h3 class="crew-name">Tomasz Rompczyk</h3>
+                <p class="crew-spec">REŻYSERIA / SCENARIUSZ / FOTOGRAFIA</p>
+            </div>
+
+            <div class="crew-card" 
+                 data-name="Dawid Żabiełowicz" 
+                 data-role="PRODUKCJA / SCENARIUSZ / MONTAŻ" 
+                 data-bio="Wizualna strona projektu to moja obsesja. Kompozycja kadru, operowanie światłem i wyciskanie maksimum z profili logarytmicznych. Każde ujęcie traktuję jak osobny plakat malowany światłem."
+                 data-skills="Sony S-Log, Operowanie kamerą, DJI Ronin, Color Grading"
+                 data-img="assets/img/DAWID.jpg">
+                <div class="crew-photo-wrapper">
+                    <img src="assets/img/DAWID.jpg" alt="Dawid Żabiełowicz" class="crew-photo">
+                    <div class="crew-role-overlay"><span>DAWID</span></div>
+                </div>
+                <h3 class="crew-name">Dawid Żabiełowicz</h3>
+                <p class="crew-spec">PRODUKCJA / SCENARIUSZ / MONTAŻ</p>
+            </div>
+
+            <div class="crew-card" 
+                 data-name="Dominik Syrkowski" 
+                 data-role="PRODUKCJA / MONTAŻ " 
+                 data-bio="Przekraczanie barier rzeczywistości w postprodukcji. Specjalizuję się w fotorealistycznym 3D, zaawansowanym trackingu kamery oraz cyfrowym maskowaniu. Jeśli czegoś nie da się nagrać na planie – ja to po prostu stworzę."
+                 data-skills="Blender (Geometry Nodes), Foundry Nuke, Camera Tracking, Rotoscoping"
+                 data-img="assets/img/DOMINIK.jpg">
+                <div class="crew-photo-wrapper">
+                    <img src="assets/img/DOMINIK.jpg" alt="Dominik Syrkowski" class="crew-photo">
+                    <div class="crew-role-overlay"><span>DOMINIK</span></div>
+                </div>
+                <h3 class="crew-name">Dominik Syrkowski</h3>
+                <p class="crew-spec">PRODUKCJA / MONTAŻ / GRIP</p>
+            </div>
+
+            <div class="crew-card" 
+                 data-name="Maciej Hebel" 
+                 data-role="MONTAŻ / ZDJĘCIA" 
+                 data-bio="Montaż to dla mnie nadawanie projektowi właściwego rytmu i bicia serca. Łączę dynamiczne, teledyskowe cięcia z głęboką, przestrzenną sferą dźwiękową, która podbija emocje w kluczowych momentach."
+                 data-skills="DaVinci Resolve, Adobe After Effects, Sound Design, Adobe Premiere"
+                 data-img="assets/img/MACIEJ.jpg">
+                <div class="crew-photo-wrapper">
+                    <img src="assets/img/MACIEJ.jpg" alt="Maciej Hebel" class="crew-photo">
+                    <div class="crew-role-overlay"><span>MACIEK</span></div>
+                </div>
+                <h3 class="crew-name">Maciej Hebel</h3>
+                <p class="crew-spec">MONTAŻ / ZDJĘCIA</p>
+            </div>
+        </div>
+
+
+<div class="crew-lightbox">
+    <div class="crew-lightbox-close"></div>
+    <div class="crew-lightbox-container">
+        <div class="crew-lightbox-left">
+            <img src="" alt="" class="cl-img">
+        </div>
+        <div class="crew-lightbox-right">
+            <span class="cl-role">ROLA / SPECJALIZACJA</span>
+            <h2 class="cl-name">Imię Nazwisko</h2>
+            <div class="cl-divider"></div>
+            <p class="cl-bio">Tutaj wskoczy biografia...</p>
+            
+            <div class="cl-skills-box">
+                <h4>ARSENAŁ & SKILLE:</h4>
+                <p class="cl-skills">Skille...</p>
+            </div>
+        </div>
+    </div>
+</div>
+            </div>
+        </section>
+        <!-- ... koniec sekcji crew-section ... -->
+
+        <!-- NOWOŚĆ: INTERAKTYWNE, SKOŚNE CIĘCIE MIĘDZY SEKCJAMI (DYNAMIC TICKER) -->
+        <div class="dynamic-separator-ticker">
+            <div class="ticker-marquee">
+                <div class="ticker-text-track">
+                    <span>HAPPY CUP PRODUCTION CO. ;)</span>
+                    <span>HAPPY CUP PRODUCTION CO. ;)</span>
+                    <span>HAPPY CUP PRODUCTION CO. ;)</span>
+                    <span>HAPPY CUP PRODUCTION CO. ;)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. MANIFEST / O NAS -->
+        <section id="o-nas" class="about-section">
+            <div class="about-container">
+               <div class="about-tagline">
+            <div class="about-brand-text">HAPPY<br>CUP</div>
+            <div class="big-smiley">;)</div>
+        </div>
+                
+                <div class="about-content">
+                    <h2>Koniec z nudą w kadrze.</h2>
+                    <p>Jesteśmy ekipą HAPPY CUP. Nie interesują nas bezpieczne ujęcia i powtarzalne schematy. Łączymy surowe, filmowe rzemiosło z bezkompromisową postprodukcją i efektami wizualnymi.</p>
+                    <p class="highlight-text">Tworzymy teledyski, krótkie metraże i formy, które mają jedno zadanie: wybić widza z letargu.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 5. STOPKA / KONTAKT -->
+    <footer id="kontakt" class="site-footer">
+        <div class="footer-container">
+            <div class="footer-cta">
+                <h2>Masz projekt? <br><span>Zróbmy go razem.</span></h2>
+                <a href="mailto:hello@happycup.pl" class="footer-mail">hello@happycup.pl</a>
+            </div>
+
+            <div class="footer-brief-wrapper">
+                <form action="https://formspree.io/f/TWÓJ_IDENTYFIKATOR" method="POST" class="happy-brief-form">
+                    
+                    <div class="form-group-row">
+                        <div class="form-field">
+                            <label for="client-name">Imię / Nazwa firmy *</label>
+                            <input type="text" id="client-name" name="Nazwa_Klienta" placeholder=" Nazwa firmy" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="client-email">Twój Mail *</label>
+                            <input type="email" id="client-email" name="Email_Klienta" placeholder="np. kontakt@twojadomena.pl" required>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="project-format">Wybierz Format / Kategorię *</label>
+                        <select id="project-format" name="Format_Projektu" required>
+                            <option value="" disabled selected>Wybierz z listy...</option>
+                            <option value="Gastronomia - Reels Pack">Gastronomia / Reels Pack (Social Media)</option>
+                            <option value="Commercial - Pełna Produkcja">Commercial / Video Clip (Reklama, Teledysk)</option>
+                            <option value="Photo Session">Photo Session (Foto kulinarne, Portrety)</option>
+                            <option value="Custom - Inna forma">Nieszablonowa forma / Inny projekt</option>
+                        </select>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="project-details">Szczegóły projektu / Wizja / Lokacja</label>
+                        <textarea id="project-details" name="Szczegoly_i_Wizja" rows="5" placeholder="Opisz krótko co masz w głowie, jaki jest klimat, ile materiałów potrzebujesz i gdzie działamy..."></textarea>
+                    </div>
+
+                    <div class="form-group-row-three">
+                        <div class="form-field">
+                            <label for="project-budget">Szacowany Budżet</label>
+                            <select id="project-budget" name="Budzet">
+                                <option value="Nieokreślony" selected>Do ustalenia</option>
+                                <option value="Podstawowy (Reels)">Format podstawowy (Reels Pack)</option>
+                                <option value="Średni (Komercja/Klip)">Format średni (Klip / Reklama)</option>
+                                <option value="Większy projekt produkcyjny">Większy budżet produkcyjny</option>
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="project-deadline">Kiedy startujemy?</label>
+                            <input type="text" id="project-deadline" name="Termin" placeholder="np. Asap / W tym miesiącu">
+                        </div>
+                        <div class="form-field">
+                            <label for="client-phone">Numer Telefonu</label>
+                            <input type="tel" id="client-phone" name="Telefon_Klienta" placeholder="np. +48 XXX XXX XXX">
+                        </div>
+                    </div>
+
+                    <div class="form-submit-wrapper">
+                        <button type="submit" class="btn-submit-brief">Wyślij Brief Projektowy →</button>
+                    </div>
+
+                </form>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 HAPPY CUP. All rights reserved.</p>
+                <div class="footer-socials">
+                    <a href="#" class="social-link">Instagram</a>
+                    <a href="#" class="social-link">Vimeo</a>
+                    <a href="#" class="social-link">Youtube</a>
+                </div>
+            </div>
+
+        </div>
+  
+    <button class="btn-back-to-top">↑</button>
+    <!-- ELEMENTY INTERAKTYWNE (Kursor i Lightbox) -->
+    <div class="custom-cursor"></div>
+
+    <div class="video-lightbox">
+        <div class="lightbox-close">✕</div>
+        <div class="lightbox-content">
+            <video src="" controls autoplay class="lightbox-video"></video>
+        </div>
+    </div>
+
+    <!-- SKRYPTY JAVASCRIPT -->
+    <script>
+        // 1. Chowanie menu przy scrollu
+        let lastScrollTop = 0;
+        const header = document.querySelector('.site-header');
+        
+        window.addEventListener('scroll', function() {
+            let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > 50) { 
+                header.classList.add('scrolled'); 
+            } else { 
+                header.classList.remove('scrolled'); 
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            
+        });
+
+        // Znajdź sekcję poruszania myszką i zaktualizuj ją o ten kod:
+        const aboutSection = document.querySelector('#o-nas');
+
+        window.addEventListener('mousemove', function(e) {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+
+            // Sprawdzamy, czy kursor fizycznie znajduje się nad sekcją o-nas
+            if (aboutSection) {
+                const rect = aboutSection.getBoundingClientRect();
+                // Jeśli współrzędna Y myszki jest wewnątrz granic żółtej sekcji
+                if (e.clientY >= rect.top && e.clientY <= rect.bottom && e.clientX >= rect.left && e.clientX <= rect.right) {
+                    cursor.classList.add('cursor-dark'); // Włącz czarny kursor
+                } else {
+                    cursor.classList.remove('cursor-dark'); // Wróć do neonowej żółci
+                }
+            }
+        });
+
+        // 2. Kursor podążający za myszką
+        const cursor = document.querySelector('.custom-cursor');
+        
+        if (cursor) {
+            window.addEventListener('mousemove', function(e) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            });
+
+            document.querySelectorAll('.project-card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    cursor.classList.add('hover-project');
+                    cursor.textContent = "VIEW";
+                });
+                card.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('hover-project');
+                    cursor.textContent = "";
+                });
+            });
+
+            document.querySelectorAll('.nav-link, .logo, .social-link, .footer-mail, .btn-scroll, .lightbox-close, .crew-photo-wrapper, .btn-more-projects, input, select, textarea, .btn-submit-brief ').forEach(link => {
+                link.addEventListener('mouseenter', () => cursor.classList.add('hover-link'));
+                link.addEventListener('mouseleave', () => cursor.classList.remove('hover-link'));
+            });
+        }
+
+        // 3. Obsługa Lightboxa
+        const lightbox = document.querySelector('.video-lightbox');
+        const lightboxVideo = document.querySelector('.lightbox-video');
+        const closeBtn = document.querySelector('.lightbox-close');
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const videoSrc = card.getAttribute('data-video');
+                if(videoSrc && lightbox && lightboxVideo) {
+                    lightboxVideo.src = videoSrc;
+                    lightbox.classList.add('open');
+                    lightboxVideo.play();
+                }
+            });
+        });
+
+        if (closeBtn && lightbox && lightboxVideo) {
+            closeBtn.addEventListener('click', () => {
+                lightbox.classList.remove('open');
+                lightboxVideo.pause();
+                lightboxVideo.src = "";
+            });
+        }
+
+        // 1. ZNAJDŹ W KODZIE REAKCJĘ KURSORA NA PROJEKTY I DOPISZ POD NIĄ NOWĄ REAKCJĘ NA EKIPĘ:
+        document.querySelectorAll('.crew-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                cursor.classList.add('hover-project');
+                cursor.textContent = "BIO"; // Kursor zmienia się w koło z napisem BIO
+            });
+            card.addEventListener('mouseleave', () => {
+                cursor.classList.remove('hover-project');
+                cursor.textContent = "";
+            });
+        });
+
+        // 2. NA SAMYM DOLE SKRYPTU (PRZEDZ) DOPISZ LOGIKĘ OKNA BIO:
+        const crewLightbox = document.querySelector('.crew-lightbox');
+        const clImg = document.querySelector('.cl-img');
+        const clRole = document.querySelector('.cl-role');
+        const clName = document.querySelector('.cl-name');
+        const clBio = document.querySelector('.cl-bio');
+        const clSkills = document.querySelector('.cl-skills');
+        const crewCloseBtn = document.querySelector('.crew-lightbox-close');
+
+        document.querySelectorAll('.crew-card').forEach(card => {
+            card.addEventListener('click', () => {
+                // Pobieramy dane z atrybutów HTML klikniętej karty
+                const name = card.getAttribute('data-name');
+                const role = card.getAttribute('data-role');
+                const bio = card.getAttribute('data-bio');
+                const skills = card.getAttribute('data-skills');
+                const img = card.getAttribute('data-img');
+
+                // Wstrzykujemy je do wyskakującego okna
+                if(crewLightbox && clImg && clRole && clName && clBio && clSkills) {
+                    clImg.src = img;
+                    clImg.alt = name;
+                    clRole.textContent = role;
+                    clName.textContent = name;
+                    clBio.textContent = bio;
+                    clSkills.textContent = skills;
+
+                    // Otwieramy okno
+                    crewLightbox.classList.add('open');
+                }
+            });
+        });
+
+        // Zamykanie okna Bio (Wersja Bezawaryjna)
+        if (crewCloseBtn && crewLightbox) {
+           if (crewLightbox) {
+            crewLightbox.addEventListener('click', function(e) {
+                // Jeśli kliknięto dokładnie w tło (a nie wewnątrz kontenera z bio) -> zamknij
+                if (e.target === crewLightbox) {
+                    crewLightbox.classList.remove('open');
+                }
+            });
+        }
+
+            // 3. Kinowy standard: Kliknięcie klawisza ESC zamyka okno
+            document.addEventListener('keydown', function(e) {
+                if (e.key === "Escape") {
+                    crewLightbox.classList.remove('open');
+                }
+            });
+        }
+        // Obsługa strzałki powrotu do góry na stronie głównej
+        const backToTopBtn = document.querySelector('.btn-back-to-top');
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) { backToTopBtn.classList.add('visible'); } 
+            else { backToTopBtn.classList.remove('visible'); }
+        });
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Upewnij się też, że klasa .btn-back-to-top jest dopisana do Waszego listenera myszki (mouseenter/mouseleave) dla kursora!
+        
+    </script>
+</body>
+</html>
